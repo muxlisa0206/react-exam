@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Flex, Input, Modal, Space, Table, Tag, Form } from 'antd';
+import { Button, Flex, Input, Modal, Space, Table, Tag, Form, Upload } from 'antd';
 import axios from 'axios';
+import { UploadOutlined } from '@ant-design/icons';
+import { toast } from 'react-toastify';
 
 
 const Countries = () => {
   const [countries, setCountries] = useState([])
   const [loading, setLoading] = useState(true)
+  const [select, setSelect] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
 
@@ -17,6 +20,11 @@ const Countries = () => {
   };
   const handleCancel = () => {
     setIsModalOpen(false);
+  };
+
+  const normFile = (e) => {
+    if (Array.isArray(e)) return e;
+    return e?.fileList;
   };
 
   async function getCountries() {
@@ -34,6 +42,31 @@ const Countries = () => {
     getCountries()
   }, [])
 
+  const deleteCountry = async (id) => {
+    let token = localStorage.getItem("token")
+
+    try{
+      await axios.delete(`https://v1.turbotravel.uz/api/countries/${id}`, {
+        headers:{
+          "Authorization": `Bearer ${token}`
+        }
+      });
+      getCountries();
+      toast.success("O'chirildi")
+    }catch(err){
+      console.log(err);
+      toast.error("ishlamayapti")
+    }
+  }
+
+  const editCountry = (item) => {
+    setSelect(item.id)
+    setIsModalOpen(true);
+    console.log(item);
+    form.setFieldsValue(item);
+    
+  }
+  
   const columns = [
     {
       title: "O'zbekcha",
@@ -60,20 +93,47 @@ const Countries = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <Button danger>Delete</Button>
+          <Button primary onClick={() => editCountry(record)}>Edit</Button>
+          <Button danger onClick={() => deleteCountry(record.id)}>Delete</Button>
         </Space>
       ),
     },
   ];
 
   const onFinish =async(values) => {
+    const formData = new FormData();
+
+    console.log(values.images[0].originFileObj);
+    
+    formData.append("images", values.images[0].originFileObj);
+    formData.append("title_uz", values.title_uz);
+    formData.append("title_en", values.title_en);
+    formData.append("title_ru", values.title_ru);
+    formData.append("title_tr", values.title_tr);
+
+
+    console.log(formData);
+    
+
     let token = localStorage.getItem("token")
     try{
-      await axios.post(`https://v1.turbotravel.uz/api/countries`, values, {
-        headers:{
-          "Authorization":`Bearer${token}`
-        }
-      })
+      if(select){
+        await axios.put(`https://v1.turbotravel.uz/api/countries/${select}`, formData, {
+          headers:{
+            "Authorization": `Bearer ${token}`
+          }
+        })
+      }else{
+        await axios.post(`https://v1.turbotravel.uz/api/countries`, formData, {
+          headers:{
+            "Authorization": `Bearer ${token}`
+          }
+        })
+      }
+      setSelect(null)
+      toast.success("qo'shildi");
+      setIsModalOpen(false);
+      form.resetFields();
     }catch(err){
       console.log(err);
     }
@@ -107,6 +167,21 @@ const Countries = () => {
           onFinishFailed={onFinishFailed}
           autoComplete="off"
         >
+
+          <Form.Item
+            type="file"
+            style={{width:"100%"}}
+            label="Rasmni joylash"
+            name="images"
+            valuePropName="fileList"
+            getValueFromEvent={normFile}
+            rules={[{ required: true, message: 'Input image' }]}
+          >
+            <Upload>
+              <Button icon={<UploadOutlined />}>Click to Upload</Button>
+            </Upload>
+          </Form.Item>
+
           <Form.Item
             label="O'zbekcha"
             name="title_uz"
@@ -135,16 +210,6 @@ const Countries = () => {
             label="Turkish"
             name="title_tr"
             rules={[{ required: true, message: 'Input your country' }]}
-          >
-            <Input />
-          </Form.Item>
-
-          <Form.Item
-            type="file"
-            style={{width:"100%"}}
-            label="Add picture"
-            name="images"
-            rules={[{ required: true, message: 'add your image' }]}
           >
             <Input />
           </Form.Item>
