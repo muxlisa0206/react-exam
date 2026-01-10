@@ -102,8 +102,6 @@ const Countries = () => {
 
   const onFinish =async(values) => {
     const formData = new FormData();
-
-    console.log(values.images[0].originFileObj);
     
     formData.append("images", values.images[0].originFileObj);
     formData.append("title_uz", values.title_uz);
