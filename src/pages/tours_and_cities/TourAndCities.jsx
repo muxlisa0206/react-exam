@@ -122,7 +122,7 @@ const TourAndCities = () => {
   };
   return(<> 
    <Button style={{marginBottom:"20px"}} type="primary" onClick={showModal}>
-        Add Countries
+        Add Cities
     </Button>
     <Modal
         title="Basic Modal"

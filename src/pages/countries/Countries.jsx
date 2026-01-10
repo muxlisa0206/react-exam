@@ -93,7 +93,7 @@ const Countries = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <Button primary onClick={() => editCountry(record)}>Edit</Button>
+          <Button type='primary' onClick={() => editCountry(record)}>Edit</Button>
           <Button danger onClick={() => deleteCountry(record.id)}>Delete</Button>
         </Space>
       ),

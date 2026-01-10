@@ -93,7 +93,7 @@ const Hotels = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <Button primary onClick={() => editHotels(record)}>Edit</Button>
+          <Button type='primary' onClick={() => editHotels(record)}>Edit</Button>
           <Button danger onClick={() => deleteHotels(record.id)}>Delete</Button>
         </Space>
       ),

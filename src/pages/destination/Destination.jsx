@@ -93,7 +93,7 @@ const Prods = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <Button primary onClick={() => editProds(record)}>Edit</Button>
+          <Button type='primary' onClick={() => editProds(record)}>Edit</Button>
           <Button danger onClick={() => deleteProds(record.id)}>Delete</Button>
         </Space>
       ),
