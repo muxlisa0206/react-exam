@@ -31,6 +31,7 @@ const Hotels = () => {
     try{
       let res = await axios.get(`https://v1.turbotravel.uz/api/hotels`)
       setHotels(res.data.data);
+      
     }catch(err){
       console.log(err);
     }finally{
@@ -70,23 +71,23 @@ const Hotels = () => {
   const columns = [
     {
       title: "O'zbekcha",
-      dataIndex: 'title_uz',
-      key: 'title_uz',
+      dataIndex: 'name_uz',
+      key: 'name_uz',
     },
     {
       title: 'English',
-      dataIndex: 'title_en',
-      key: 'title_en',
+      dataIndex: 'name_en',
+      key: 'name_en',
     },
     {
       title: 'Russia',
-      dataIndex: 'title_ru',
-      key: 'title_ru',
+      dataIndex: 'name_ru',
+      key: 'name_ru',
     },
     {
       title: 'Turkish',
-      dataIndex: 'title_tr',
-      key: 'title_tr',
+      dataIndex: 'name_tr',
+      key: 'name_tr',
     },
     {
       title: 'Action',
@@ -104,10 +105,14 @@ const Hotels = () => {
     const formData = new FormData();
     
     formData.append("images", values.images[0].originFileObj);
-    formData.append("title_uz", values.title_uz);
-    formData.append("title_en", values.title_en);
-    formData.append("title_ru", values.title_ru);
-    formData.append("title_tr", values.title_tr);
+    formData.append("name_uz", values.name_uz);
+    formData.append("name_en", values.name_en);
+    formData.append("name_ru", values.name_ru);
+    formData.append("name_tr", values.name_tr);
+    formData.append("text_uz", values.text_uz);
+    formData.append("text_en", values.text_en);
+    formData.append("text_ru", values.text_ru);
+    formData.append("text_tr", values.text_tr);
 
 
     console.log(formData);
@@ -182,7 +187,7 @@ const Hotels = () => {
 
           <Form.Item
             label="O'zbekcha"
-            name="title_uz"
+            name="name_uz"
             rules={[{ required: true, message: 'Input your country' }]}
           >
             <Input />
@@ -190,7 +195,7 @@ const Hotels = () => {
 
           <Form.Item
             label="English"
-            name="title_en"
+            name="name_en"
             rules={[{ required: true, message: 'Input your country' }]}
           >
             <Input />
@@ -198,7 +203,7 @@ const Hotels = () => {
 
           <Form.Item
             label="Russia"
-            name="title_ru"
+            name="name_ru"
             rules={[{ required: true, message: 'Input your country' }]}
           >
             <Input />
@@ -206,8 +211,40 @@ const Hotels = () => {
 
           <Form.Item
             label="Turkish"
-            name="title_tr"
+            name="name_tr"
             rules={[{ required: true, message: 'Input your country' }]}
+          >
+            <Input />
+          </Form.Item>
+          
+          <Form.Item
+            label="O'zbekcha text"
+            name="text_uz"
+            rules={[{ required: true, message: 'Input your prods' }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            label="English text"
+            name="text_en"
+            rules={[{ required: true, message: 'Input your prods' }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            label="Russia text"
+            name="text_ru"
+            rules={[{ required: true, message: 'Input your prods' }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            label="Turkish text"
+            name="text_tr"
+            rules={[{ required: true, message: 'Input your prods' }]}
           >
             <Input />
           </Form.Item>
